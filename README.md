@@ -1,4 +1,4 @@
-# Sirius OS Tag Editor
+# Sirius OS Tag Editor — Mira
 
 **Mira** is the dedicated audio tag and album art editor for Sirius OS. It is
 part of the same astronomical app family as Rigel, Bellatrix and Pictor.
@@ -8,27 +8,157 @@ keeps the tag editor out of Orion, where Rigel and Bellatrix live.
 
 ## Purpose
 
-- Edit and batch-edit common audio tags
-- View, add, replace and remove album art
-- Preview audio while editing
-- Save tag changes safely with undo/revert support
-- Keep Pictor and Rigel focused on playback and library browsing
+Mira is where you inspect and fix metadata without using a general-purpose
+audio tagger. It is designed for careful, batch-friendly editing:
 
-## Planned v1
+- Edit title, artist, album, album artist, track/disc number, year/date,
+  genre, composer and comment
+- Batch-edit shared values across a selection while keeping track-specific
+  fields intact
+- View, add, replace and remove album art, with image dimensions shown
+- Find album art online and apply a chosen preview to one or more files
+- Rename files from tag patterns and fill tags from filename patterns
+- Check for missing fields, invalid numbers and inconsistent album/artist names
+- Save safely with unsaved-change indicators, undo history and a confirmation
+  before overwriting files
 
-- Open single files, folders and playlists
-- Edit title, artist, album, album artist, genre, year, track/disc, composer and comment
-- Album art preview, replacement and removal
-- Multi-file editing with mixed-field handling
-- MP3, FLAC, Ogg Vorbis/Opus, M4A/AAC and WAV support
-- Preview playback through GStreamer
-- Atomic saves and revert support
-- Rust + GTK4 + libadwaita, with `lofty` for tag and artwork handling
+Playback remains the job of Rigel, Bellatrix and Pictor. Mira is focused on
+tag and artwork editing.
+
+## Formats
+
+Mira uses `lofty` for tag and artwork handling. Verified formats:
+
+- AAC (raw ADTS)
+- M4A (AAC and ALAC)
+- MP3
+- FLAC
+- Ogg Vorbis
+- ALAC in M4A
+- Ogg Opus (extra)
+- WAV (extra)
+
+Mira detects the container from file contents rather than trusting the
+extension. Existing tags that are not being edited are preserved. ID3v2.3 MP3
+files remain ID3v2.3 when saved; new ID3 tags default to the library's current
+version. Saves copy the file to a same-directory temporary file, write the
+updated tags with Lofty, and atomically replace the original. If writing fails,
+the temporary file is removed and the original is left untouched.
+
+## File list
+
+- Open individual audio files or open a folder
+- The last used folder is remembered in
+  `$XDG_CONFIG_HOME/sirius-os/mira.json`
+- Ctrl+click toggles selection; Shift+click selects a range
+- Shift+Up and Shift+Down extend the selection from the keyboard
+- Search across filename, format, title, artist, album, album artist, track,
+  disc, date, genre, composer and comment
+- Filter by common missing fields, missing album art, or format
+- Sort by file name, title, artist, album or format
+
+## Album art
+
+- Shows the selected cover and its dimensions, for example `600 × 600 px`
+- Choose an image file to add or replace the cover
+- Remove the cover
+- Search the public iTunes Search API by artist and/or album
+- Results are downloaded as high-resolution previews with their actual
+  decoded dimensions
+- Apply a result to all currently selected files
+
+The online search requires a network connection and uses no API key.
+
+## Metadata tools
+
+**Check metadata** reports:
+
+- Missing title, artist, album or track number
+- Missing album art
+- Invalid track number, disc number or date/year
+- Case/whitespace-inconsistent artist, album or album artist names
+- Albums with multiple artists but no consistent album artist
+
+The check window can trim whitespace from tag fields and clear invalid numeric
+fields. Both actions are undoable before saving.
+
+**Rename and tag from filenames** accepts patterns using:
+
+```text
+{title} {artist} {album} {albumartist} {track} {disc}
+{date} {genre} {composer} {comment}
+```
+
+Use `{track:02}` for zero-padding. Rename patterns build the base filename and
+keep the original extension. Renames refuse to overwrite existing files or to
+rename multiple files to the same target. Filename-to-tag patterns parse the
+filename without its extension and leave fields not named by the pattern
+unchanged.
+
+## Saving and undo
+
+- Unsaved files are marked in the list and counted above the editor
+- Undo restores prior unsaved tag and artwork states; the history supports
+  multiple steps while changes remain unsaved
+- Saving asks for confirmation before overwriting the selected dirty files
+- Numeric fields are validated before writing
+- After a successful save, the undo history is cleared
+- Closing the window or replacing the list with an unsaved folder asks before
+  discarding changes
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+O | Open audio files |
+| Ctrl+Shift+O | Open an audio folder |
+| Ctrl+S | Save changes |
+| Ctrl+Z | Undo outside a text entry |
+| Ctrl+F | Focus the file search |
+| Ctrl+Q | Close Mira |
+| Tab / Shift+Tab | Move between tag fields |
+| Shift+Up / Shift+Down | Extend file selection |
+
+Inside a text entry, Ctrl+Z uses the entry's own undo.
+
+## Build
+
+Fedora build dependencies:
+
+```bash
+sudo dnf install gtk4-devel libadwaita-devel pkgconf-pkg-config rust cargo
+```
+
+Build and run:
+
+```bash
+cargo build --release
+./target/release/mira
+```
+
+Mira accepts files and folders from the command line and through the desktop
+file-open interface.
+
+## Tests
+
+```bash
+cargo test
+```
+
+The regular suite covers tag round-trips for every target format, album art
+replacement and removal, ID3v2.3 preservation, filename patterns, metadata
+checking and field clearing. The live artwork search test is ignored by default
+because it uses the network:
+
+```bash
+cargo test --test artwork_live -- --ignored
+```
+
+## Project status
+
+Version **0.1.0** implements the requested v1 feature set. Packaging and
+release engineering for Mira are a follow-up step.
 
 App ID: `org.siriusos.Mira`  
 Desktop name: **Mira**  
 Generic name: **Audio Tag Editor**
-
-## Status
-
-Project repository initialized. Implementation has not started yet.

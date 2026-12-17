@@ -1,0 +1,23 @@
+[package]
+name = "mira"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Mira — audio tag and album art editor for Sirius OS"
+
+[dependencies]
+gtk4 = { version = "0.11", features = ["v4_12"] }
+glib = "0.22"
+libadwaita = { version = "0.9", features = ["v1_4"] }
+lofty = "0.26"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2.12", features = ["json"] }
+urlencoding = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "bmp", "tiff", "webp"] }
+regex = "1"
+walkdir = "2"
+
+[dev-dependencies]
+tempfile = "3"
