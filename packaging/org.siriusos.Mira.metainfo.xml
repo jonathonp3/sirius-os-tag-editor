@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.siriusos.Mira</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Mira</name>
+  <summary>Audio tag and album art editor for Sirius OS</summary>
+  <developer id="org.siriusos">
+    <name>Sirius OS</name>
+  </developer>
+  <description>
+    <p>Mira is the dedicated audio tag and album art editor for Sirius OS. It edits common metadata fields, batch-edits shared values while preserving track-specific tags, manages embedded album art, finds covers online, renames files from tag patterns, fills tags from filenames, and checks metadata for problems.</p>
+    <p>Mira supports AAC, M4A (AAC and ALAC), MP3, FLAC, Ogg Vorbis, Ogg Opus and WAV files.</p>
+  </description>
+  <launchable type="desktop-id">org.siriusos.Mira.desktop</launchable>
+  <provides>
+    <binary>mira</binary>
+  </provides>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+  </categories>
+  <url type="homepage">https://github.com/jonathonp3/sirius-os-tag-editor</url>
+  <releases>
+    <release version="0.1.0" date="2026-12-17">
+      <description><p>Initial release with tag, batch, album-art, filename-pattern, metadata-check and safe-save tools for AAC, M4A/ALAC, MP3, FLAC, Ogg Vorbis, Opus and WAV files.</p></description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

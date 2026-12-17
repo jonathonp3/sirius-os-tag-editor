@@ -121,6 +121,29 @@ unchanged.
 
 Inside a text entry, Ctrl+Z uses the entry's own undo.
 
+## Install the AppImage
+
+Mira is published through GitHub Actions as:
+
+```text
+Mira-0.1.0.AppImage
+Mira-0.1.0.AppImage.zsync
+Mira-0.1.0.AppImage.sha256
+```
+
+Download from the [latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest).
+
+Download the AppImage, verify its checksum, make it executable and run it:
+
+```bash
+sha256sum -c Mira-0.1.0.AppImage.sha256
+chmod +x Mira-0.1.0.AppImage
+./Mira-0.1.0.AppImage
+```
+
+The AppImage uses the host GTK4 and libadwaita libraries. Online artwork search
+needs network access.
+
 ## Build
 
 Fedora build dependencies:
@@ -156,9 +179,10 @@ cargo test --test artwork_live -- --ignored
 
 ## Project status
 
-Version **0.1.0** implements the requested v1 feature set. Packaging and
-release engineering for Mira are a follow-up step.
+Version **0.1.0** is the first packaged release and implements the requested v1
+feature set. GitHub Actions builds and publishes its AppImage.
 
 App ID: `org.siriusos.Mira`  
 Desktop name: **Mira**  
 Generic name: **Audio Tag Editor**
+License: MIT

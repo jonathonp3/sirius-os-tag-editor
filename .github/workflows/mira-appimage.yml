@@ -1,0 +1,52 @@
+name: Mira AppImage
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'packaging/**'
+      - '.github/workflows/mira-appimage.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev pkg-config \
+            build-essential zsync git curl ca-certificates
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: bash packaging/package-appimage.sh
+      - name: Smoke-test AppImage
+        run: ./dist/Mira-*.AppImage --appimage-extract-and-run --version
+      - run: |
+          cd dist
+          for image in Mira-*.AppImage; do sha256sum "$image" > "$image.sha256"; done
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: |
+            dist/Mira-*.AppImage
+            dist/Mira-*.AppImage.zsync
+            dist/Mira-*.AppImage.sha256
+          overwrite_files: true
+      - name: Prune older Mira assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          for asset in $(gh release view latest --json assets --jq '.assets[].name'); do
+            case "$asset" in
+              "Mira-${VERSION}.AppImage"|"Mira-${VERSION}.AppImage.zsync"|"Mira-${VERSION}.AppImage.sha256") ;;
+              Mira-*.AppImage|Mira-*.AppImage.*) gh release delete-asset latest "$asset" -y || true ;;
+            esac
+          done

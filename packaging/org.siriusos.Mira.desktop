@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Mira
+GenericName=Audio Tag Editor
+Comment=Edit audio tags and album art
+Exec=mira %U
+Icon=org.siriusos.Mira
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.siriusos.Mira
+Categories=AudioVideo;Audio;
+MimeType=audio/mpeg;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/mp4;audio/x-m4a;audio/x-alac;audio/aac;audio/x-aac;audio/wav;audio/x-wav;
+Keywords=audio;music;tags;metadata;album;art;cover;editor;

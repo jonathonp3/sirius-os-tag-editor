@@ -3,6 +3,9 @@ name = "mira"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.92"
+authors = ["Sirius OS"]
+license = "MIT"
+repository = "https://github.com/jonathonp3/sirius-os-tag-editor"
 description = "Mira — audio tag and album art editor for Sirius OS"
 
 [dependencies]
