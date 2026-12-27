@@ -6,7 +6,7 @@ part of the same astronomical app family as Rigel, Bellatrix and Pictor.
 Mira is a binary star system in Cetus. The name means "wonderful" in Latin and
 keeps the tag editor out of Orion, where Rigel and Bellatrix live.
 
-**Download:** [Mira 0.1.0 AppImage](https://github.com/jonathonp3/sirius-os-tag-editor/releases/download/latest/Mira-0.1.0.AppImage) · [Latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest)
+**Download:** [Mira 0.1.1 AppImage](https://github.com/jonathonp3/sirius-os-tag-editor/releases/download/latest/Mira-0.1.1.AppImage) · [Latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest)
 
 ## Purpose
 
@@ -128,9 +128,9 @@ Inside a text entry, Ctrl+Z uses the entry's own undo.
 Mira is published through GitHub Actions as:
 
 ```text
-Mira-0.1.0.AppImage
-Mira-0.1.0.AppImage.zsync
-Mira-0.1.0.AppImage.sha256
+Mira-0.1.1.AppImage
+Mira-0.1.1.AppImage.zsync
+Mira-0.1.1.AppImage.sha256
 ```
 
 Download from the [latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest).
@@ -138,9 +138,9 @@ Download from the [latest release](https://github.com/jonathonp3/sirius-os-tag-e
 Download the AppImage, verify its checksum, make it executable and run it:
 
 ```bash
-sha256sum -c Mira-0.1.0.AppImage.sha256
-chmod +x Mira-0.1.0.AppImage
-./Mira-0.1.0.AppImage
+sha256sum -c Mira-0.1.1.AppImage.sha256
+chmod +x Mira-0.1.1.AppImage
+./Mira-0.1.1.AppImage
 ```
 
 The AppImage uses the host GTK4 and libadwaita libraries. Online artwork search
@@ -181,8 +181,10 @@ cargo test --test artwork_live -- --ignored
 
 ## Project status
 
-Version **0.1.0** is the first packaged release and implements the requested v1
-feature set. GitHub Actions builds and publishes its AppImage.
+Version **0.1.1** adds the GNOME-native header actions, dialogs, About window,
+album-art controls and status bar. Version **0.1.0** was the first packaged
+release and implemented the requested v1 feature set. GitHub Actions builds
+and publishes the current AppImage.
 
 App ID: `org.siriusos.Mira`  
 Desktop name: **Mira**  

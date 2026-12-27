@@ -8,18 +8,13 @@ use gtk::prelude::*;
 use gtk4 as gtk;
 
 use crate::app::App;
+use crate::dialogs;
 use mira::artwork::{self, ArtResult};
 use mira::model::Cover;
 
 pub fn open(app: Rc<App>) {
-    let window = gtk::Window::builder()
-        .title("Find album art online")
-        .transient_for(&app.window)
-        .modal(true)
-        .default_width(760)
-        .default_height(700)
-        .build();
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 10);
+    let (window, content) = dialogs::window(&app.window, "Find album art online", 760, 700);
+    content.set_spacing(10);
     content.set_margin_top(16);
     content.set_margin_bottom(16);
     content.set_margin_start(18);
@@ -69,10 +64,6 @@ pub fn open(app: Rc<App>) {
     scrolled.set_vexpand(true);
     scrolled.set_child(Some(&results));
     content.append(&scrolled);
-    let close = gtk::Button::with_label("Close");
-    close.set_halign(gtk::Align::End);
-    content.append(&close);
-    window.set_child(Some(&content));
 
     {
         let click_button = search_button.clone();
@@ -149,10 +140,6 @@ pub fn open(app: Rc<App>) {
             let search = search.clone();
             album_activate.connect_activate(move |_| search());
         }
-    }
-    {
-        let close_window = window.clone();
-        close.connect_clicked(move |_| close_window.close());
     }
     window.present();
 }

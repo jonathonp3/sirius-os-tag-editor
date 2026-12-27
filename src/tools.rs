@@ -3,6 +3,7 @@ use std::rc::Rc;
 
 use gtk::prelude::*;
 use gtk4 as gtk;
+use libadwaita as adw;
 
 use crate::app::App;
 use crate::dialogs;
@@ -10,14 +11,8 @@ use mira::checks::CheckIssue;
 use mira::patterns;
 
 pub fn open_metadata_check(app: Rc<App>) {
-    let window = gtk::Window::builder()
-        .title("Metadata check")
-        .transient_for(&app.window)
-        .modal(true)
-        .default_width(700)
-        .default_height(560)
-        .build();
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
+    let (window, content) = dialogs::window(&app.window, "Metadata check", 700, 560);
+    content.set_spacing(12);
     content.set_margin_top(18);
     content.set_margin_bottom(18);
     content.set_margin_start(18);
@@ -37,12 +32,9 @@ pub fn open_metadata_check(app: Rc<App>) {
     buttons.set_halign(gtk::Align::End);
     let trim = gtk::Button::with_label("Trim whitespace");
     let clear = gtk::Button::with_label("Clear invalid numbers");
-    let close = gtk::Button::with_label("Close");
     buttons.append(&trim);
     buttons.append(&clear);
-    buttons.append(&close);
     content.append(&buttons);
-    window.set_child(Some(&content));
 
     let refresh_report = {
         let report = report.clone();
@@ -71,10 +63,6 @@ pub fn open_metadata_check(app: Rc<App>) {
             refresh_report();
         });
     }
-    {
-        let close_window = window.clone();
-        close.connect_clicked(move |_| close_window.close());
-    }
     window.present();
 }
 
@@ -101,14 +89,8 @@ fn format_issues(issues: &[CheckIssue]) -> String {
 }
 
 pub fn open_pattern_window(app: Rc<App>) {
-    let window = gtk::Window::builder()
-        .title("Rename and tag from filenames")
-        .transient_for(&app.window)
-        .modal(true)
-        .default_width(700)
-        .default_height(600)
-        .build();
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
+    let (window, content) = dialogs::window(&app.window, "Rename and tag from filenames", 700, 600);
+    content.set_spacing(12);
     content.set_margin_top(18);
     content.set_margin_bottom(18);
     content.set_margin_start(18);
@@ -173,10 +155,6 @@ pub fn open_pattern_window(app: Rc<App>) {
     result.set_wrap(true);
     result.add_css_class("dim-label");
     content.append(&result);
-    let close = gtk::Button::with_label("Close");
-    close.set_halign(gtk::Align::End);
-    content.append(&close);
-    window.set_child(Some(&content));
 
     let update_rename_preview = {
         let app = app.clone();
@@ -266,10 +244,6 @@ pub fn open_pattern_window(app: Rc<App>) {
             }
         });
     }
-    {
-        let close_window = window.clone();
-        close.connect_clicked(move |_| close_window.close());
-    }
     window.present();
 }
 
@@ -312,22 +286,12 @@ fn fill_preview_text(app: &App, pattern: &str) -> String {
 }
 
 pub fn open_shortcuts(app: &Rc<App>) {
-    let window = gtk::Window::builder()
-        .title("Keyboard shortcuts")
-        .transient_for(&app.window)
-        .modal(true)
-        .default_width(480)
-        .default_height(500)
-        .build();
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 10);
+    let (window, content) = dialogs::window(&app.window, "Keyboard shortcuts", 480, 500);
+    content.set_spacing(10);
     content.set_margin_top(18);
     content.set_margin_bottom(18);
     content.set_margin_start(18);
     content.set_margin_end(18);
-    let heading = gtk::Label::new(Some("Keyboard shortcuts"));
-    heading.set_xalign(0.0);
-    heading.add_css_class("title-3");
-    content.append(&heading);
     let grid = gtk::Grid::new();
     grid.set_column_spacing(24);
     grid.set_row_spacing(8);
@@ -354,49 +318,22 @@ pub fn open_shortcuts(app: &Rc<App>) {
         grid.attach(&action, 1, row as i32, 1, 1);
     }
     content.append(&grid);
-    let close = gtk::Button::with_label("Close");
-    close.set_halign(gtk::Align::End);
-    let close_window = window.clone();
-    close.connect_clicked(move |_| close_window.close());
-    content.append(&close);
-    window.set_child(Some(&content));
     window.present();
 }
 
 pub fn open_about(app: &Rc<App>) {
-    let window = gtk::Window::builder()
-        .title("About Mira")
-        .transient_for(&app.window)
-        .modal(true)
-        .default_width(480)
+    let about = adw::AboutWindow::builder()
+        .application_name("Mira")
+        .application_icon("org.siriusos.Mira")
+        .developer_name("Sirius OS")
+        .version(env!("CARGO_PKG_VERSION"))
+        .comments(
+            "Audio tag and album art editor for Sirius OS.\nPart of the Rigel, Bellatrix and Pictor app family.\n\nSupported tags: AAC, M4A (AAC/ALAC), MP3, FLAC, Ogg Vorbis and Ogg Opus.",
+        )
+        .website("https://github.com/jonathonp3/sirius-os-tag-editor")
+        .license_type(gtk::License::MitX11)
         .build();
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 10);
-    content.set_margin_top(24);
-    content.set_margin_bottom(24);
-    content.set_margin_start(24);
-    content.set_margin_end(24);
-    let title = gtk::Label::new(Some("Mira"));
-    title.add_css_class("title-1");
-    let version = gtk::Label::new(Some(&format!("Version {}", env!("CARGO_PKG_VERSION"))));
-    let comment = gtk::Label::new(Some(
-        "Audio tag and album art editor for Sirius OS.\nPart of the Rigel, Bellatrix and Pictor app family.",
-    ));
-    comment.set_wrap(true);
-    comment.add_css_class("dim-label");
-    let formats = gtk::Label::new(Some(
-        "Supported tags: AAC, M4A (AAC/ALAC), MP3, FLAC, Ogg Vorbis and Ogg Opus.",
-    ));
-    formats.set_wrap(true);
-    formats.add_css_class("dim-label");
-    content.append(&title);
-    content.append(&version);
-    content.append(&comment);
-    content.append(&formats);
-    let close = gtk::Button::with_label("Close");
-    close.set_halign(gtk::Align::End);
-    let close_window = window.clone();
-    close.connect_clicked(move |_| close_window.close());
-    content.append(&close);
-    window.set_child(Some(&content));
-    window.present();
+    about.set_transient_for(Some(&app.window));
+    about.set_modal(true);
+    about.present();
 }

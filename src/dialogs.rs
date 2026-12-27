@@ -3,6 +3,8 @@ use std::rc::Rc;
 
 use gtk::prelude::*;
 use gtk4 as gtk;
+use libadwaita as adw;
+use adw::prelude::*;
 
 type ConfirmCallback = Rc<RefCell<Option<Box<dyn FnOnce()>>>>;
 
@@ -14,73 +16,60 @@ pub fn confirm(
     destructive: bool,
     on_confirm: impl FnOnce() + 'static,
 ) {
-    let window = gtk::Window::builder()
-        .title(title)
-        .modal(true)
-        .default_width(420)
-        .resizable(false)
-        .build();
-    window.set_transient_for(Some(parent));
-    window.set_destroy_with_parent(true);
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
-    content.set_margin_top(18);
-    content.set_margin_bottom(18);
-    content.set_margin_start(18);
-    content.set_margin_end(18);
-    let label = gtk::Label::new(Some(message));
-    label.set_wrap(true);
-    label.set_xalign(0.0);
-    let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    buttons.set_halign(gtk::Align::End);
-    let cancel = gtk::Button::with_label("Cancel");
-    let confirm = gtk::Button::with_label(action);
-    if destructive {
-        confirm.add_css_class("destructive-action");
-    } else {
-        confirm.add_css_class("suggested-action");
-    }
-    buttons.append(&cancel);
-    buttons.append(&confirm);
-    content.append(&label);
-    content.append(&buttons);
-    window.set_child(Some(&content));
-    let close_window = window.clone();
-    cancel.connect_clicked(move |_| close_window.close());
+    let dialog = adw::MessageDialog::new(Some(parent), Some(title), Some(message));
+    dialog.set_modal(true);
+    dialog.add_response("cancel", "Cancel");
+    dialog.add_response("confirm", action);
+    dialog.set_response_appearance(
+        "confirm",
+        if destructive {
+            adw::ResponseAppearance::Destructive
+        } else {
+            adw::ResponseAppearance::Suggested
+        },
+    );
+    dialog.set_default_response(Some("confirm"));
+    dialog.set_close_response("cancel");
     let callback: ConfirmCallback = Rc::new(RefCell::new(Some(Box::new(on_confirm))));
-    let close_confirm = window.clone();
-    confirm.connect_clicked(move |_| {
-        close_confirm.close();
-        if let Some(callback) = callback.borrow_mut().take() {
-            callback();
+    dialog.connect_response(None, move |_, response| {
+        if response == "confirm" {
+            if let Some(callback) = callback.borrow_mut().take() {
+                callback();
+            }
         }
     });
-    window.present();
+    dialog.present();
 }
 
 pub fn show_error(parent: &impl IsA<gtk::Window>, title: &str, message: &str) {
-    let window = gtk::Window::builder()
+    let dialog = adw::MessageDialog::new(Some(parent), Some(title), Some(message));
+    dialog.set_modal(true);
+    dialog.add_response("close", "Close");
+    dialog.set_default_response(Some("close"));
+    dialog.set_close_response("close");
+    dialog.present();
+}
+
+pub fn window(
+    parent: &impl IsA<gtk::Window>,
+    title: &str,
+    width: i32,
+    height: i32,
+) -> (adw::Window, gtk::Box) {
+    let window = adw::Window::builder()
         .title(title)
+        .transient_for(parent)
         .modal(true)
-        .default_width(440)
-        .resizable(false)
+        .default_width(width)
+        .default_height(height)
         .build();
-    window.set_transient_for(Some(parent));
     window.set_destroy_with_parent(true);
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
-    content.set_margin_top(18);
-    content.set_margin_bottom(18);
-    content.set_margin_start(18);
-    content.set_margin_end(18);
-    let label = gtk::Label::new(Some(message));
-    label.set_wrap(true);
-    label.set_xalign(0.0);
-    label.set_selectable(true);
-    let close = gtk::Button::with_label("Close");
-    close.set_halign(gtk::Align::End);
-    let close_window = window.clone();
-    close.connect_clicked(move |_| close_window.close());
-    content.append(&label);
-    content.append(&close);
-    window.set_child(Some(&content));
-    window.present();
+    let header = adw::HeaderBar::new();
+    header.set_title_widget(Some(&adw::WindowTitle::new(title, "")));
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    let toolbar = adw::ToolbarView::new();
+    toolbar.add_top_bar(&header);
+    toolbar.set_content(Some(&content));
+    window.set_content(Some(&toolbar));
+    (window, content)
 }

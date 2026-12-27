@@ -22,6 +22,9 @@
   </categories>
   <url type="homepage">https://github.com/jonathonp3/sirius-os-tag-editor</url>
   <releases>
+    <release version="0.1.1" date="2026-12-27">
+      <description><p>Modernize the GNOME interface with icon-only header actions, native confirmations, secondary windows and About, compact album-art controls, and a bottom status bar.</p></description>
+    </release>
     <release version="0.1.0" date="2026-12-17">
       <description><p>Initial release with tag, batch, album-art, filename-pattern, metadata-check and safe-save tools for AAC, M4A/ALAC, MP3, FLAC, Ogg Vorbis, Opus and WAV files.</p></description>
     </release>

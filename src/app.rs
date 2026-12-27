@@ -1073,7 +1073,8 @@ pub fn build_ui(application: &adw::Application, initial_paths: Vec<PathBuf>) {
 
     let header = adw::HeaderBar::new();
     let open_button = gtk::MenuButton::new();
-    open_button.set_label("Open");
+    open_button.set_icon_name("folder-open-symbolic");
+    open_button.set_tooltip_text(Some("Open audio files or a folder"));
     let open_popover = gtk::Popover::new();
     let open_menu = gtk::Box::new(gtk::Orientation::Vertical, 4);
     open_menu.set_margin_top(6);
@@ -1084,11 +1085,16 @@ pub fn build_ui(application: &adw::Application, initial_paths: Vec<PathBuf>) {
     let open_folder_button = gtk::Button::with_label("Open folder…");
     open_menu.append(&open_files_button);
     open_menu.append(&open_folder_button);
+    for button in [&open_files_button, &open_folder_button] {
+        button.add_css_class("flat");
+        button.set_halign(gtk::Align::Fill);
+    }
     open_popover.set_child(Some(&open_menu));
     open_button.set_popover(Some(&open_popover));
 
     let more_button = gtk::MenuButton::new();
-    more_button.set_label("Menu");
+    more_button.set_icon_name("open-menu-symbolic");
+    more_button.set_tooltip_text(Some("Main menu"));
     let more_popover = gtk::Popover::new();
     let more_menu = gtk::Box::new(gtk::Orientation::Vertical, 4);
     more_menu.set_margin_top(6);
@@ -1109,16 +1115,28 @@ pub fn build_ui(application: &adw::Application, initial_paths: Vec<PathBuf>) {
     more_menu.append(&separator);
     more_menu.append(&shortcuts_button);
     more_menu.append(&about_button);
+    for button in [
+        &check_button,
+        &rename_button,
+        &fill_tags_button,
+        &online_art_button,
+        &shortcuts_button,
+        &about_button,
+    ] {
+        button.add_css_class("flat");
+        button.set_halign(gtk::Align::Fill);
+    }
     more_popover.set_child(Some(&more_menu));
     more_button.set_popover(Some(&more_popover));
 
-    let save_button = gtk::Button::with_label("Save");
+    let save_button = gtk::Button::from_icon_name("document-save-symbolic");
     save_button.set_sensitive(false);
     save_button.add_css_class("suggested-action");
-    let undo_button = gtk::Button::with_label("Undo");
+    save_button.set_tooltip_text(Some("Save changes"));
+    let undo_button = gtk::Button::from_icon_name("edit-undo-symbolic");
     undo_button.set_sensitive(false);
-    let title = gtk::Label::new(Some("Mira"));
-    title.add_css_class("title");
+    undo_button.set_tooltip_text(Some("Undo"));
+    let title = adw::WindowTitle::new("Mira", "Audio tags and album art");
     header.set_title_widget(Some(&title));
     header.pack_start(&open_button);
     header.pack_end(&more_button);
@@ -1205,13 +1223,19 @@ pub fn build_ui(application: &adw::Application, initial_paths: Vec<PathBuf>) {
     let cover_info = gtk::Label::new(Some("No cover art"));
     cover_info.set_xalign(0.0);
     cover_info.add_css_class("dim-label");
-    let choose_cover_button = gtk::Button::with_label("Choose image…");
-    let remove_cover_button = gtk::Button::with_label("Remove cover");
-    let cover_search_button = gtk::Button::with_label("Find online…");
+    let choose_cover_button = gtk::Button::from_icon_name("image-x-generic-symbolic");
+    choose_cover_button.add_css_class("flat");
+    choose_cover_button.set_tooltip_text(Some("Choose image…"));
+    let remove_cover_button = gtk::Button::from_icon_name("user-trash-symbolic");
+    remove_cover_button.add_css_class("flat");
+    remove_cover_button.set_tooltip_text(Some("Remove cover"));
+    let cover_search_button = gtk::Button::from_icon_name("system-search-symbolic");
+    cover_search_button.add_css_class("flat");
+    cover_search_button.set_tooltip_text(Some("Find album art online…"));
     choose_cover_button.set_sensitive(false);
     remove_cover_button.set_sensitive(false);
     cover_search_button.set_sensitive(false);
-    let cover_buttons = gtk::Box::new(gtk::Orientation::Vertical, 6);
+    let cover_buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     cover_buttons.append(&choose_cover_button);
     cover_buttons.append(&remove_cover_button);
     cover_buttons.append(&cover_search_button);
@@ -1265,10 +1289,10 @@ pub fn build_ui(application: &adw::Application, initial_paths: Vec<PathBuf>) {
     status_label.set_margin_start(12);
     status_label.set_margin_end(12);
     status_label.add_css_class("dim-label");
-    content.append(&status_label);
     let toolbar = adw::ToolbarView::new();
     toolbar.add_top_bar(&header);
     toolbar.set_content(Some(&content));
+    toolbar.add_bottom_bar(&status_label);
     window.set_content(Some(&toolbar));
 
     let config = load_config();
