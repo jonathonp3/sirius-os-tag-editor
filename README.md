@@ -8,6 +8,10 @@ keeps the tag editor out of Orion, where Rigel and Bellatrix live.
 
 **Download:** [Mira 0.1.1 AppImage](https://github.com/jonathonp3/sirius-os-tag-editor/releases/download/latest/Mira-0.1.1.AppImage) · [Latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest)
 
+## Screenshot
+
+![Mira main window](screenshots/mira.png)
+
 ## Purpose
 
 Mira is where you inspect and fix metadata without using a general-purpose
