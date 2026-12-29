@@ -6,7 +6,7 @@ part of the same astronomical app family as Rigel, Bellatrix and Pictor.
 Mira is a binary star system in Cetus. The name means "wonderful" in Latin and
 keeps the tag editor out of Orion, where Rigel and Bellatrix live.
 
-**Download:** [Mira 0.1.1 AppImage](https://github.com/jonathonp3/sirius-os-tag-editor/releases/download/latest/Mira-0.1.1.AppImage) · [Latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest)
+**Download:** [Mira 0.1.2 AppImage](https://github.com/jonathonp3/sirius-os-tag-editor/releases/download/latest/Mira-0.1.2.AppImage) · [Latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest)
 
 ## Screenshot
 
@@ -132,9 +132,9 @@ Inside a text entry, Ctrl+Z uses the entry's own undo.
 Mira is published through GitHub Actions as:
 
 ```text
-Mira-0.1.1.AppImage
-Mira-0.1.1.AppImage.zsync
-Mira-0.1.1.AppImage.sha256
+Mira-0.1.2.AppImage
+Mira-0.1.2.AppImage.zsync
+Mira-0.1.2.AppImage.sha256
 ```
 
 Download from the [latest release](https://github.com/jonathonp3/sirius-os-tag-editor/releases/tag/latest).
@@ -142,13 +142,17 @@ Download from the [latest release](https://github.com/jonathonp3/sirius-os-tag-e
 Download the AppImage, verify its checksum, make it executable and run it:
 
 ```bash
-sha256sum -c Mira-0.1.1.AppImage.sha256
-chmod +x Mira-0.1.1.AppImage
-./Mira-0.1.1.AppImage
+sha256sum -c Mira-0.1.2.AppImage.sha256
+chmod +x Mira-0.1.2.AppImage
+./Mira-0.1.2.AppImage
 ```
 
 The AppImage uses the host GTK4 and libadwaita libraries. Online artwork search
 needs network access.
+
+The AppImage is built in GitHub Actions inside a Fedora 45 container using
+Fedora's GTK4 and libadwaita development packages. The installed AppImage uses
+the host Fedora libraries.
 
 ## Build
 
@@ -185,7 +189,8 @@ cargo test --test artwork_live -- --ignored
 
 ## Project status
 
-Version **0.1.1** adds the GNOME-native header actions, dialogs, About window,
+Version **0.1.2** builds the AppImage in a Fedora 45 container. Version
+**0.1.1** adds the GNOME-native header actions, dialogs, About window,
 album-art controls and status bar. Version **0.1.0** was the first packaged
 release and implemented the requested v1 feature set. GitHub Actions builds
 and publishes the current AppImage.
