@@ -1,6 +1,7 @@
 mod app;
 mod art_window;
 mod dialogs;
+mod theme_overlay;
 mod tools;
 
 use std::path::PathBuf;
@@ -19,6 +20,7 @@ fn main() -> glib::ExitCode {
         .flags(gio::ApplicationFlags::HANDLES_OPEN)
         .build();
     application.connect_activate(|application| {
+        theme_overlay::install();
         app::activate_application(application);
     });
     application.connect_open(|application, files, _| {
