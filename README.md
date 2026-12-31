@@ -129,7 +129,24 @@ unchanged.
 
 Inside a text entry, Ctrl+Z uses the entry's own undo.
 
-## Install the AppImage
+## Install
+
+### COPR RPM (Wolf-OS)
+
+Mira is also available as the `sirius-os-tag-editor` package from COPR:
+
+```bash
+sudo curl -Lo /etc/yum.repos.d/_copr_jonathonp3-sirius-os.repo \
+  "https://copr.fedorainfracloud.org/coprs/jonathonp3/sirius-os/repo/fedora-$(rpm -E %fedora)/jonathonp3-sirius-os-fedora-$(rpm -E %fedora).repo"
+sudo rpm-ostree install sirius-os-tag-editor
+sudo systemctl reboot
+```
+
+Release tags are `v<version>`; pushing a tag builds an SRPM with vendored
+Cargo dependencies, submits it to COPR, and attaches it to a draft GitHub
+release.
+
+### AppImage
 
 Mira is published through GitHub Actions as:
 
